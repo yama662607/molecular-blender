@@ -9,6 +9,16 @@ compatibility: "Needs uv and curl for coordinate processing, the Blender CLI (te
 
 このファイルを実際に読み込んだディレクトリの絶対パスを `SKILL_DIR` に設定する。コマンドは結果を置く作業ディレクトリから実行する。座標処理には uv と curl、部品の保存と描画には Blender CLI が必要。映像の例は ffmpeg を使う。
 
+## 解説動画の制作を始めるとき
+
+複数カットをつなぐ動画や、ナレーション・字幕・実験映像を組み合わせる作品では、最初に Remotion の公式スキルを用意する。利用中のエージェントに `remotion-best-practices`（ACM 環境では `remotion` の場合もある）があれば、その `SKILL.md` を読む。未導入なら、動画の作業ディレクトリで次を実行し、利用するエージェントを選んでからインストールされた `SKILL.md` を読む。[Remotion 公式の導入手順](https://www.remotion.dev/docs/agents/skills)
+
+```sh
+bunx skills add remotion-dev/skills --skill remotion-best-practices
+```
+
+分子の形状・動き・縮尺は Blender で作る。書き出したカットと実験映像を Remotion のタイムラインに配置し、字幕・ナレーション音源・BGM を映像に合わせる。既存の Remotion プロジェクトを使うか、初回はスキルの案内に従って作成する。Remotion Studio でタイミングを試写してから本編を書き出す。単一カットの滑走確認には下記の Blender と FFmpeg の手順を使える。
+
 ## 個別の構造から Blender 部品を作る
 
 [構造の取得・予測・Blender 部品化](references/structures.md) を参照。検索、実験構造の鎖・残基の指定、AlphaFold DB からの取得、ローカル ColabFold と理想ペプチドの生成、実寸の検査、個別アセットのスケールバー付き透過 PNG と編集用シーンの保存を扱う。出力の .blend は File → Append → Object から読み込める。原子座標から作った部品は元の座標系を保持する。1 Blender 単位は 1 nm。
