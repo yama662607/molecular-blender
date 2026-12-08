@@ -15,5 +15,8 @@ jobs:
           python-version: "3.12"
       - name: Compile scripts
         run: python -c "import pathlib, py_compile; [py_compile.compile(str(p), doraise=True) for p in pathlib.Path('skills/molecular-blender/scripts').glob('*.py')]"
+      - uses: astral-sh/setup-uv@v7
+      - name: Verify DNA geometry and receptor termini
+        run: uv run --with openbabel-wheel==3.1.1.23 python -m unittest discover -s tests
       - name: Validate manifests
         run: python -c "import glob, json; files = sorted(glob.glob('.claude-plugin/*.json') + glob.glob('.codex-plugin/*.json') + glob.glob('.agents/plugins/*.json') + glob.glob('.antigravity-plugin/*.json')); [json.load(open(p, encoding='utf-8')) for p in files]; print(len(files), 'manifests ok')"

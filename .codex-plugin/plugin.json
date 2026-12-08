@@ -1,6 +1,6 @@
 {
   "name": "molecular-blender",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Build scaled research figures, Blender assets, and gliding animations of microtubule-kinesin systems and DNA from PDB and AlphaFold DB structures.",
   "author": {
     "name": "yama662607",

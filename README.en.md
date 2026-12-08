@@ -4,6 +4,8 @@
 
 An agent skill for building scaled research figures, Blender assets, and gliding animations of microtubule–kinesin systems and DNA with a coding agent. It searches and fetches experimental structures from the PDB and predictions from AlphaFold DB, selects chains, runs ColabFold predictions, generates peptide conformations, and builds surfaces in nanometres. One Blender unit is 1 nm.
 
+For custom DNA, uv installs the coordinate generator’s Open Babel dependency on first use. The skill supports experimental 1BNA geometry, canonical sequence-specific duplexes and two separate 5′-tethered receptors paired to a continuous linker. [Model selection and physical assumptions](skills/molecular-blender/references/realism.md).
+
 ## Requirements
 
 - Coordinate processing: `uv` and `curl`
