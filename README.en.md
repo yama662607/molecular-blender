@@ -31,6 +31,9 @@ codex plugin add molecular-blender@molecular-blender
 # Antigravity plugin
 agy plugin install https://github.com/yama662607/molecular-blender
 
+# Grok plugin (--trust confirms that you trust this plugin)
+grok plugin install https://github.com/yama662607/molecular-blender --trust
+
 # agent-config-manager (acm)
 acm skill install https://github.com/yama662607/molecular-blender/tree/main/skills/molecular-blender
 ```
