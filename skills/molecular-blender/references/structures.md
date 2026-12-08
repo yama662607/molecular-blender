@@ -50,7 +50,7 @@ uv run "$s" peptide GLNDIFEAQKIEWHE "$work/avitag-extended" --pose extended
 uv run "$s" inspect "$work/avitag-extended/model.pdb"
 ```
 
-DNA の塩基・溝の詳細には実験構造 1BNA、任意長の模式部品には元のスキルの `DNA_BP` と `duplex.py` を使う。理想 B-DNA 部品のらせんは幾何モデルとして生成される。
+DNAの実験座標と、任意配列の理想B型の重原子モデルを使い分ける。三本鎖の5′固定点と未結合一本鎖は[分子表現の判断基準](realism.md)を参照。
 
 ## 表面化と検証
 

@@ -9,6 +9,10 @@ compatibility: "Needs uv and curl for coordinate processing, the Blender CLI (te
 
 このファイルを実際に読み込んだディレクトリの絶対パスを `SKILL_DIR` に設定する。コマンドは結果を置く作業ディレクトリから実行する。座標処理には uv と curl、部品の保存と描画には Blender CLI が必要。映像の例は ffmpeg を使う。
 
+## 実寸と実世界との差
+
+指定がなければ全分子について、対象の配列・鎖・結合状態に合う構造と物理寸法を使う。静的な形を特定できない領域では根拠のあるモデル・配座範囲を選び、図注に残す。実世界との差が解釈を変える場合は、依頼に明記されていなくても早い試写で取り入れる方法と得失を提案する。[分子・界面・運動の判断基準](references/realism.md)
+
 ## 解説動画の制作を始めるとき
 
 複数カットをつなぐ動画や、ナレーション・字幕・実験映像を組み合わせる作品では、最初に Remotion の公式スキルを用意する。利用中のエージェントに `remotion-best-practices`（ACM 環境では `remotion` の場合もある）があれば、その `SKILL.md` を読む。未導入なら、動画の作業ディレクトリで次を実行し、利用するエージェントを選んでからインストールされた `SKILL.md` を読む。[Remotion 公式の導入手順](https://www.remotion.dev/docs/agents/skills)
@@ -18,6 +22,8 @@ bunx skills add remotion-dev/skills --skill remotion-best-practices
 ```
 
 分子の形状・動き・縮尺は Blender で作る。書き出したカットと実験映像を Remotion のタイムラインに配置し、字幕・ナレーション音源・BGM を映像に合わせる。既存の Remotion プロジェクトを使うか、初回はスキルの案内に従って作成する。Remotion Studio でタイミングを試写してから本編を書き出す。単一カットの滑走確認には下記の Blender と FFmpeg の手順を使える。
+
+本番前に見せ場の短い仮編集を共有し、音声の自然長、構造の版、縮尺、運動方向を確かめる。修正時はカットと編集層の依存関係に沿って再生成する。[初回試写と部分修正](references/production.md)
 
 ## 個別の構造から Blender 部品を作る
 
@@ -38,13 +44,25 @@ blender -b --factory-startup -Y --python-exit-code 1 -P "$script/build.py"
 blender -b --factory-startup -Y "$MOLECULE_OUTPUT/Gliding.blend" --python-exit-code 1 -P "$script/verify_walking.py"
 ```
 
-`Gliding.blend` に全景から接写へ移る滑走系と固定の「Motor contact」カメラ、`DNA.blend` に実験座標の二重鎖ができる。以下で 42 bp の理想 B-DNA と、二本の微小管の間に置く説明用の架橋を生成できる。理想鎖は 1 段 0.34 nm、1 回転 10.5 bp。鎖の軸は局所 +X。塩基対中心間の全長は (bp − 1) × 0.34 nm。
+`Gliding.blend` に全景から接写へ移る滑走系と固定の「Motor contact」カメラ、`DNA.blend` に実験座標の二重鎖ができる。以下は長さだけを指定する例。糖・リン酸・塩基を含む重原子の座標から二重鎖と架橋を生成する。局所 +X が軸で、モデルのライズは約0.338 nm、1回転10.5 bp。配列と鎖の切れ目が既知の場合は下の三本鎖の例を使う。
 
 ```sh
 export DNA_BP=42
 blender -b --factory-startup -Y --python-exit-code 1 -P "$script/duplex.py"
 blender -b --factory-startup -Y --python-exit-code 1 -P "$script/bridge.py"
 ```
+
+三本鎖の例では、1本のリンカーが16 ntと15 ntの受容鎖に結合する。上記と同じ `script` と出力先で次を実行すると、`Nicked-16-31bp.blend` と `Nicked-DNA-bridge.blend` が生成される。結合後の局所配置と二つの5′接続を示すモデル。[鎖と寸法の定義](references/realism.md)
+
+```sh
+(
+  export DNA_BP=31 DNA_SEQUENCE=TTTTTTTTTTTTTTTTTTGTTGTTGTTGTTG DNA_NICK_AFTER=16
+  blender -b --factory-startup -Y --python-exit-code 1 -P "$script/duplex.py"
+  blender -b --factory-startup -Y --python-exit-code 1 -P "$script/bridge.py"
+)
+```
+
+保存したDNA部品は `blender -b "$MOLECULE_OUTPUT/Nicked-16-31bp.blend" --python-exit-code 1 -P "$script/verify_dna.py"` で再読込し、各鎖の座標・半径・固定端を検証する。`DNA.blend` も同じ検査で元の1BNAと原子間距離を照合できる。
 
 ## 研究発表用に書き出す
 
@@ -63,6 +81,6 @@ ffmpeg -framerate 24 -start_number 1 -i "$MOLECULE_OUTPUT/frames/glide_%04d.png"
 
 ## 納品時にスキルの改善を提案する
 
-図や動画が完成したら、成果物と検証結果を渡す際に、制作中の修正依頼・手戻りを振り返る。他の利用者にも役立つ改善点があれば、「何を直したか」「スキルのどこを変えると次回の手戻りが減るか」を具体的に伝え、[公開リポジトリ](https://github.com/yama662607/molecular-blender)に改善PRを出すことを提案する。たとえば色の修正が続いた場合は、今回の配色を既定にするかは利用者に委ね、照明を当てた代表フレームで配色を早めに選べる手順を候補にする。
+[知見の採録基準](references/production.md)に従って既存の該当節を更新する案をまとめる。図や動画が完成したら、成果物と検証結果を渡す際に、制作中の修正依頼・手戻りを振り返る。他の利用者にも役立つ改善点があれば、「何を直したか」「スキルのどこを変えると次回の手戻りが減るか」を具体的に伝え、[公開リポジトリ](https://github.com/yama662607/molecular-blender)に改善PRを出すことを提案する。たとえば色の修正が続いた場合は、今回の配色を既定にするかは利用者に委ね、照明を当てた代表フレームで配色を早めに選べる手順を候補にする。
 
 利用者がPR作成を希望したら、合意した改善を反映し、再現例または検証結果を添えて提出する。公開する例には公開可能な素材を使う。共通化できる点が見当たらない場合は、その旨を簡潔に伝える。

@@ -4,6 +4,8 @@
 
 微小管・キネシン滑走系や DNA の、縮尺付きの研究図・Blender 部品・滑走動画をコーディングエージェントに作らせるためのスキルです。PDB の実験構造と AlphaFold DB の予測を検索・取得し、鎖の選択、ColabFold による予測、ペプチド配座の生成、nm 単位の表面化までを扱います。1 Blender 単位は 1 nm です。
 
+任意配列のDNAはOpen Babelで生成する（初回に `uv` が依存パッケージを取得）。観測構造1BNA、理想二重鎖、2本の受容鎖を含む架橋の選び方と、実寸・運動・界面の仮定は[分子表現の判断基準](skills/molecular-blender/references/realism.md)を参照。
+
 ## 前提
 
 - 座標処理: `uv` と `curl`
