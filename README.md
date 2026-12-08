@@ -1,8 +1,8 @@
 # molecular-blender
 
-微小管・キネシン滑走系や DNA の、縮尺付きの研究図・Blender 部品・滑走動画をコーディングエージェントに作らせるためのスキルです。PDB の実験構造と AlphaFold DB の予測を検索・取得し、鎖の選択、ColabFold による予測、ペプチド配座の生成、nm 単位の表面化までを扱います。1 Blender 単位は 1 nm です。
+[English](README.en.md)
 
-An agent skill for scaled structural figures, Blender assets, and gliding animations of microtubule–kinesin systems and DNA, built from PDB and AlphaFold DB structures.
+微小管・キネシン滑走系や DNA の、縮尺付きの研究図・Blender 部品・滑走動画をコーディングエージェントに作らせるためのスキルです。PDB の実験構造と AlphaFold DB の予測を検索・取得し、鎖の選択、ColabFold による予測、ペプチド配座の生成、nm 単位の表面化までを扱います。1 Blender 単位は 1 nm です。
 
 ## 前提
 
@@ -24,6 +24,13 @@ npx skills add yama662607/molecular-blender -g -a claude-code -a codex -a antigr
 ```
 
 ```bash
+# Codex のプラグインとして
+codex plugin marketplace add https://github.com/yama662607/molecular-blender
+codex plugin add molecular-blender@molecular-blender
+
+# Antigravity のプラグインとして
+agy plugin install https://github.com/yama662607/molecular-blender
+
 # agent-config-manager (acm) を使っている場合
 acm skill install https://github.com/yama662607/molecular-blender/tree/main/skills/molecular-blender
 ```

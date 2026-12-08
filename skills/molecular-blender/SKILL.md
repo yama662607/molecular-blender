@@ -1,6 +1,8 @@
 ---
 name: molecular-blender
 description: 微小管・キネシン滑走系や DNA の縮尺付き研究図、Blender 部品、滑走動画を作る。PDB 実験構造と AlphaFold DB の予測を検索・取得し、鎖の選択、ColabFold 予測、ペプチド配座の生成、nm 単位の表面化を行う。
+license: MIT
+compatibility: "Needs uv and curl for coordinate processing, the Blender CLI (tested with Blender 5.3) for assets and rendering, ffmpeg for video examples, and network access to RCSB PDB and AlphaFold DB."
 ---
 
 目的の図で何を示すかを先に決める。微小管への結合面には結合相手を含む構造、特定コンストラクトの折り畳みにはその配列、説明用の DNA リンカーには指定塩基対数を使う。公開座標、別アイソフォームの鋳型、理想配座、手で付けた運動を図の説明に明記する。

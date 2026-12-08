@@ -1,0 +1,31 @@
+{
+  "name": "molecular-blender",
+  "version": "0.1.1",
+  "description": "Build scaled research figures, Blender assets, and gliding animations of microtubule-kinesin systems and DNA from PDB and AlphaFold DB structures.",
+  "author": {
+    "name": "yama662607",
+    "url": "https://github.com/yama662607"
+  },
+  "homepage": "https://github.com/yama662607/molecular-blender",
+  "repository": "https://github.com/yama662607/molecular-blender",
+  "license": "MIT",
+  "keywords": [
+    "blender",
+    "protein-structure",
+    "pdb",
+    "alphafold",
+    "scientific-figure"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Molecular Blender",
+    "shortDescription": "Scaled structural figures and Blender assets from PDB",
+    "developerName": "yama662607",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Make a scaled kinesin-on-microtubule figure",
+      "Build a Blender asset of a kinesin motor domain from the PDB"
+    ],
+    "websiteURL": "https://github.com/yama662607/molecular-blender"
+  }
+}
