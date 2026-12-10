@@ -41,7 +41,7 @@ export MOLECULE_OUTPUT="$PWD/figures"
 export MOLECULE_DATA="$PWD/template-input"
 uv run "$script/surfaces.py"
 blender -b --factory-startup -Y --python-exit-code 1 -P "$script/build.py"
-blender -b --factory-startup -Y "$MOLECULE_OUTPUT/Gliding.blend" --python-exit-code 1 -P "$script/verify_walking.py"
+blender -b --factory-startup -Y "$MOLECULE_OUTPUT/Gliding.blend" --python-exit-code 1 -P "$script/verify_walking.py" -- --all-driving-demo
 ```
 
 `Gliding.blend` に全景から接写へ移る滑走系と固定の「Motor contact」カメラ、`DNA.blend` に実験座標の二重鎖ができる。以下は長さだけを指定する例。糖・リン酸・塩基を含む重原子の座標から二重鎖と架橋を生成する。局所 +X が軸で、モデルのライズは約0.338 nm、1回転10.5 bp。配列と鎖の切れ目が既知の場合は下の三本鎖の例を使う。
@@ -70,7 +70,7 @@ blender -b --factory-startup -Y --python-exit-code 1 -P "$script/bridge.py"
 blender -b --factory-startup -Y "$MOLECULE_OUTPUT/Gliding.blend" --python-exit-code 1 -P "$script/render.py" -- "$MOLECULE_OUTPUT/contact.png" --camera 'Motor contact' --frame 49 --width 2560
 ```
 
-連番は空のディレクトリに `--frames` を指定して描画する。既定は 1〜216 フレーム（24 fps、9 秒）。接写で歩行を見るときはモーターの足場を固定し、微小管が頭部の歩行と逆向きに進むことを確認する。フレーム数と表示速度はアニメーション設定。
+連番は空のディレクトリに `--frames` を指定して描画する。既定は 1〜216 フレーム（24 fps、9 秒）。接写で歩行を見るときはモーターの足場を固定し、微小管が頭部の歩行と逆向きに進むことを確認する。既定の解説カットは、3個すべてが駆動中の例。`--all-driving-demo` はこのカットの構図を検査する。駆動・抵抗が混在する姿勢に編集した場合はこのオプションを外し、固定点・頭部の歩行・リンカー長などを検査する。フレーム数と表示速度はアニメーション設定。
 
 ```sh
 blender -b --factory-startup -Y "$MOLECULE_OUTPUT/Gliding.blend" --python-exit-code 1 -P "$script/render.py" -- "$MOLECULE_OUTPUT/frames/glide_" --frames --width 1280 --samples 12
