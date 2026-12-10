@@ -1,6 +1,6 @@
 ---
 name: molecular-blender
-description: 微小管・キネシン滑走系や DNA の縮尺付き研究図、Blender 部品、滑走動画を作る。PDB 実験構造と AlphaFold DB の予測を検索・取得し、鎖の選択、ColabFold 予測、ペプチド配座の生成、nm 単位の表面化を行う。
+description: 微小管・キネシン滑走系や DNA の縮尺付き研究図、Blender 部品、滑走動画、複数の縮尺をつなぐ音声付き解説動画を作る。PDB 実験構造と AlphaFold DB の予測を検索・取得し、鎖の選択、ColabFold 予測、ペプチド配座の生成、nm 単位の表面化を行う。
 license: MIT
 compatibility: "Needs uv and curl for coordinate processing, the Blender CLI (tested with Blender 5.3) for assets and rendering, ffmpeg for video examples, and network access to RCSB PDB and AlphaFold DB."
 ---
@@ -23,7 +23,7 @@ bunx skills add remotion-dev/skills --skill remotion-best-practices
 
 分子の形状・動き・縮尺は Blender で作る。書き出したカットと実験映像を Remotion のタイムラインに配置し、字幕・ナレーション音源・BGM を映像に合わせる。既存の Remotion プロジェクトを使うか、初回はスキルの案内に従って作成する。Remotion Studio でタイミングを試写してから本編を書き出す。単一カットの滑走確認には下記の Blender と FFmpeg の手順を使える。
 
-本番前に見せ場の短い仮編集を共有し、音声の自然長、構造の版、縮尺、運動方向を確かめる。修正時はカットと編集層の依存関係に沿って再生成する。[初回試写と部分修正](references/production.md)
+ナレーションや縮尺の切替がある動画では、早い段階で「どこを拡大し、何が動いたか」を見て聞いて判断できる短い試写を渡す。音声の利用条件、拡大中の目印、部分修正後の注釈、配布版の確認には[動画制作の手順](references/production.md)を使う。
 
 ## 個別の構造から Blender 部品を作る
 
