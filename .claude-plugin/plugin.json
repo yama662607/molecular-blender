@@ -1,6 +1,6 @@
 {
   "name": "molecular-blender",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "微小管・キネシン滑走系や DNA の縮尺付き研究図、Blender 部品、滑走動画を PDB / AlphaFold DB の構造から作る",
   "skills": "./skills/",
   "author": {

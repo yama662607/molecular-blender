@@ -89,7 +89,9 @@ def glide():
     free_tag = next(ob for ob in parts.objects if ob.name.startswith("Partner AviTag"))
 
     motors = []
-    for i, (site, yaw_angle) in enumerate([(-6, 0.55), (0, 0.9), (6, 1.63)]):
+    # Glass anchors lie ahead of the necks in the gliding direction (-x): the stalk is a tether
+    # under tension that pulls the lattice forward. verify_walking.py checks this lead.
+    for i, (site, yaw_angle) in enumerate([(-6, math.radians(90)), (0, math.radians(95)), (6, math.radians(85))]):
         group = collection("Motor %d • fixed on glass" % (i + 1))
         yaw = Quaternion(vertical, yaw_angle)
         # Allow different glass attachment positions while heads use the same track.
@@ -152,7 +154,7 @@ def glide():
             desired = (ca[0] + ca[1]) / 2 + Vector((-0.20, -0.30, -1.40))
             rot = (yaw @ (joint - base)).rotation_difference(desired - fixed) @ yaw
             rot = rot @ Quaternion(
-                (joint - base).normalized(), math.radians((60, 52, 65)[i])
+                (joint - base).normalized(), math.radians((50, 30, 40)[i])
             )
             stalk.rotation_quaternion = rot
             record(stalk, "rotation_quaternion", f)

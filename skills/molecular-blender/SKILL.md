@@ -70,7 +70,7 @@ blender -b --factory-startup -Y --python-exit-code 1 -P "$script/bridge.py"
 blender -b --factory-startup -Y "$MOLECULE_OUTPUT/Gliding.blend" --python-exit-code 1 -P "$script/render.py" -- "$MOLECULE_OUTPUT/contact.png" --camera 'Motor contact' --frame 49 --width 2560
 ```
 
-連番は空のディレクトリに `--frames` を指定して描画する。既定は 1〜216 フレーム（24 fps、9 秒）。接写で歩行を見るときはモーターの足場を固定し、微小管が頭部の歩行と逆向きに進むことを確認する。フレーム数と表示速度はアニメーション設定。
+連番は空のディレクトリに `--frames` を指定して描画する。既定は 1〜216 フレーム（24 fps、9 秒）。接写で歩行を見るときはモーターの足場を固定し、微小管が頭部の歩行と逆向きに進むことを確認する。張力を受けるストークの基板側の固定端が、首より滑走方向の前（マイナス端側）にあることも確認する（`verify_walking.py` が検査する）。フレーム数と表示速度はアニメーション設定。
 
 ```sh
 blender -b --factory-startup -Y "$MOLECULE_OUTPUT/Gliding.blend" --python-exit-code 1 -P "$script/render.py" -- "$MOLECULE_OUTPUT/frames/glide_" --frames --width 1280 --samples 12

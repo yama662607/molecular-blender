@@ -37,6 +37,11 @@ for i, group in enumerate(col, start=1):
 
 fixed = {}
 bound_hist = {}
+# The stalk is a tether under tension: to pull the lattice forward it must reach the glass
+# AHEAD of the neck in the gliding direction (minus-end side). Measure how far the glass-side
+# stalk end (pivot, residue 560) leads the neck junction along the lattice velocity.
+glide = np.array([-1.0, 0.0, 0.0])            # track moves -x (minus end leading)
+lead = {}
 max_link = 0
 min_radius = 100.0
 stalk_verts = {}
@@ -71,6 +76,9 @@ for f in range(1, 217):
             pts = [Vector(p.co[:3]) for p in link.data.splines[0].points]
             max_link = max(max_link, sum((a - b).length for a, b in zip(pts, pts[1:])))
         assert bound >= 1, (i, f)
+        neck = np.mean([np.array(group.objects[f"Flexible neck {i}{k}"].data.splines[0].points[-1].co[:3])
+                        for k in "AB"], axis=0)
+        lead[i] = min(lead.get(i, 1e9), float((np.array(pivot.location) - neck) @ glide))
         for o in group.objects:
             if o.name not in stalk_verts:
                 continue
@@ -82,10 +90,13 @@ for steps in bound_hist.values():
     assert len(steps) >= 4 and all(b - a == 2 for a, b in zip(steps, steps[1:]))
 assert max_link < 14 * 0.38
 assert min_radius > 13.41  # Maximum radial extent of the rendered 3J8Y lattice.
+assert min(lead.values()) > 3.0, ("stalk anchor must lead the neck along the gliding direction", lead)
 print(
     "PASS: all 216 frames; 3 fixed anchors; at least one bound head per motor; successive binding sites for each head advance 2 x 8.2 nm. Max neck contour",
     round(max_link, 3),
     "nm. Closest stalk surface to track axis",
     round(min_radius, 3),
+    "nm. Glass-side stalk end leads the neck along the gliding direction by",
+    {i: round(v, 1) for i, v in lead.items()},
     "nm.",
 )
