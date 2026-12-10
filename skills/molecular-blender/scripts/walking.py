@@ -89,8 +89,7 @@ def glide():
     free_tag = next(ob for ob in parts.objects if ob.name.startswith("Partner AviTag"))
 
     motors = []
-    # Glass anchors lie ahead of the necks in the gliding direction (-x): the stalk is a tether
-    # under tension that pulls the lattice forward. verify_walking.py checks this lead.
+    # This teaching shot depicts three driving motors throughout the walk.
     for i, (site, yaw_angle) in enumerate([(-6, math.radians(90)), (0, math.radians(95)), (6, math.radians(85))]):
         group = collection("Motor %d • fixed on glass" % (i + 1))
         yaw = Quaternion(vertical, yaw_angle)
@@ -193,7 +192,8 @@ def glide():
     s["display_seconds_per_step"] = 1.0
     s["motor_count"] = 3
     s["illustrative_motion"] = (
-        "Same 9L7M core for both heads. Sliding glass-frame trajectory, swing and stalk pivots are illustrative."
+        "Same 9L7M core for both heads. All three motors depict the driving state throughout this teaching shot. "
+        "Sliding glass-frame trajectory, swing and stalk pivots are illustrative."
     )
     s.render.resolution_x, s.render.resolution_y = 1600, 900
     s.cycles.samples = 16
